@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Navigation } from "@/components/Navigation";
+import { LeftSidebar } from "@/components/LeftSidebar";
 import { PageTransition } from "@/components/PageTransition";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bookofrose.100xsystems.dev'
@@ -67,10 +67,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-[#050505] text-[#F5F5F5] min-h-screen">
+      <body className="bg-[#050505] text-[#F5F5F5] min-h-screen font-[300] antialiased">
         <SmoothScroll>
-          <Navigation />
-          <main className="relative z-10">
+          <LeftSidebar />
+          <main className="relative z-10 md:pl-[90px] lg:pl-[120px] pt-14 md:pt-0">
             <PageTransition>{children}</PageTransition>
           </main>
         </SmoothScroll>

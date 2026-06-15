@@ -35,18 +35,15 @@ function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: bool
     <div className="border-b border-[#B66A8A]/10 last:border-b-0">
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between gap-4 py-5 text-left group"
+        className="w-full flex items-center justify-between gap-4 py-6 text-left group"
       >
-        <span
-          className="text-sm md:text-base text-[#F5F5F5]/70 group-hover:text-[#F5F5F5] transition-colors duration-500 font-light"
-          style={{ fontFamily: 'var(--font-title)' }}
-        >
+        <span className="text-base md:text-lg text-[#F5F5F5]/70 group-hover:text-[#F5F5F5] transition-colors duration-500 font-light">
           {q}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.3 }}
-          className="shrink-0 text-[#B66A8A]/40 text-lg"
+          className="shrink-0 text-[#B66A8A]/40 text-xl"
         >
           +
         </motion.span>
@@ -60,10 +57,7 @@ function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: bool
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <p
-              className="pb-5 text-sm text-[#A1A1AA]/50 leading-relaxed"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
+            <p className="pb-6 text-base text-[#A1A1AA]/50 leading-relaxed">
               {a}
             </p>
           </motion.div>
@@ -83,7 +77,7 @@ export function FAQSection() {
   return (
     <section ref={ref} className="bg-[#050505] border-t border-[#B66A8A]/5 px-8 md:px-12 py-24 md:py-32">
       <motion.div style={{ opacity, y }} className="max-w-2xl mx-auto">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-[#A1A1AA]/40 block text-center mb-12">
+        <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/40 block text-center mb-12">
           Questions & Answers
         </span>
 
