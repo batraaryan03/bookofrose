@@ -44,7 +44,7 @@ export function LeftSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-50 flex-col items-center bg-[#050505]/60 backdrop-blur-xl border-r border-[#B66A8A]/8 w-[90px] lg:w-[120px]">
+      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 z-50 flex-col items-center bg-[#0a0a0a] border-r border-[#B66A8A]/8 w-[90px] lg:w-[120px]">
         {/* Brand */}
         <Link
           href="/"
@@ -98,7 +98,7 @@ export function LeftSidebar() {
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-14 bg-[#050505]/80 backdrop-blur-xl border-b border-[#B66A8A]/10">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-14 bg-[#0a0a0a] border-b border-[#B66A8A]/10">
         <Link
           href="/"
           className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/60 font-normal"
@@ -139,7 +139,7 @@ export function LeftSidebar() {
             className="fixed inset-0 z-40 md:hidden"
           >
             <div
-              className="absolute inset-0 bg-[#050505]/98 backdrop-blur-2xl"
+              className="absolute inset-0 bg-[#060606]"
               onClick={() => setIsOpen(false)}
             />
             <div className="relative z-10 flex flex-col items-center justify-center h-full gap-2">

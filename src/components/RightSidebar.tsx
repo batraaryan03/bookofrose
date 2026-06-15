@@ -39,7 +39,7 @@ export function RightSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex fixed right-0 top-0 bottom-0 z-50 flex-col bg-[#050505]/60 backdrop-blur-xl border-l border-[#B66A8A]/8 w-[200px] xl:w-[240px]">
+      <aside className="hidden lg:flex fixed right-0 top-0 bottom-0 z-50 flex-col bg-[#0a0a0a] border-l border-[#B66A8A]/8 w-[200px] xl:w-[240px]">
         {/* Section header */}
         <div className="flex items-center justify-center h-20 w-full border-b border-[#B66A8A]/8 px-4">
           <span className="text-[10px] tracking-[0.2em] uppercase text-[#B66A8A]/65 leading-tight text-center">
@@ -101,7 +101,7 @@ export function RightSidebar() {
       {/* Mobile Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed bottom-6 right-4 z-50 w-10 h-10 rounded-full bg-[#050505]/80 backdrop-blur-xl border border-[#B66A8A]/20 flex items-center justify-center transition-all duration-300 hover:border-[#B66A8A]/40"
+        className="lg:hidden fixed bottom-6 right-4 z-50 w-10 h-10 rounded-full bg-[#0a0a0a] border border-[#B66A8A]/20 flex items-center justify-center transition-all duration-300 hover:border-[#B66A8A]/40"
         aria-label="Toggle chapter navigation"
       >
         <svg
@@ -131,7 +131,7 @@ export function RightSidebar() {
             className="lg:hidden fixed inset-0 z-40"
           >
             <div
-              className="absolute inset-0 bg-[#050505]/95 backdrop-blur-2xl"
+              className="absolute inset-0 bg-[#060606]"
               onClick={() => setIsOpen(false)}
             />
             <motion.div
@@ -139,7 +139,7 @@ export function RightSidebar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-[280px] bg-[#050505]/98 border-l border-[#B66A8A]/10 flex flex-col"
+              className="absolute right-0 top-0 bottom-0 w-[280px] bg-[#070707] border-l border-[#B66A8A]/10 flex flex-col"
             >
               {/* Drawer header */}
               <div className="flex items-center justify-between h-14 px-6 border-b border-[#B66A8A]/10">

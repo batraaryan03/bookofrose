@@ -11,7 +11,7 @@ function RoseParticles() {
 
   // Generate rose-like particle positions
   const [positions, colors] = useMemo(() => {
-    const count = 2000
+    const count = 500
     const pos = new Float32Array(count * 3)
     const col = new Float32Array(count * 3)
 
@@ -95,7 +95,7 @@ function RoseParticles() {
 }
 
 function ParticleField() {
-  const count = 500
+  const count = 150
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3)
     for (let i = 0; i < count * 3; i++) {

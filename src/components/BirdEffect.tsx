@@ -1,59 +1,36 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-
 interface Bird {
   id: number
   y: number
   size: number
   duration: number
   delay: number
-  startX: number
 }
 
-export function BirdEffect() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
-  }
-
-  const birds: Bird[] = Array.from({ length: 6 }, (_, i) => ({
+const birdData: Bird[] = Array.from({ length: 4 }, (_, i) => {
+  const h = ((i * 2654435761) >>> 0) % 60 + 20
+  return {
     id: i,
-    y: 20 + Math.random() * 60,
-    size: 8 + Math.random() * 6,
-    duration: 12 + Math.random() * 15,
-    delay: i * 5 + Math.random() * 8,
-    startX: -10,
-  }))
+    y: h,
+    size: 10 + (i % 2) * 4,
+    duration: 14 + i * 4,
+    delay: i * 6,
+  }
+})
 
+export function BirdEffect() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {birds.map((bird) => (
-        <motion.div
+      {birdData.map((bird) => (
+        <div
           key={bird.id}
-          className="absolute"
+          className="absolute bird-fly"
           style={{
             top: `${bird.y}%`,
-            left: `${bird.startX}%`,
+            left: '-5%',
             width: bird.size,
             height: bird.size * 0.6,
-          }}
-          animate={{
-            x: ['0vw', '120vw'],
-            y: [0, -10, 5, -5, 0],
-          }}
-          transition={{
-            duration: bird.duration,
-            repeat: Infinity,
-            delay: bird.delay,
-            ease: 'easeInOut',
-            times: [0, 0.25, 0.5, 0.75, 1],
+            animationDuration: `${bird.duration}s`,
+            animationDelay: `${bird.delay}s`,
           }}
         >
           <svg viewBox="0 0 20 12" fill="none" className="w-full h-full">
@@ -63,7 +40,7 @@ export function BirdEffect() {
               opacity="0.15"
             />
           </svg>
-        </motion.div>
+        </div>
       ))}
     </div>
   )

@@ -1,8 +1,3 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-
 interface Leaf {
   id: number
   x: number
@@ -12,49 +7,32 @@ interface Leaf {
   rotation: number
 }
 
-export function LeafEffect() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) {
-    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
-  }
-
-  const leaves: Leaf[] = Array.from({ length: 15 }, (_, i) => ({
+const leafData: Leaf[] = Array.from({ length: 8 }, (_, i) => {
+  const h = ((i * 2654435761) >>> 0) % 100
+  return {
     id: i,
-    x: Math.random() * 100,
-    size: 8 + Math.random() * 12,
-    duration: 20 + Math.random() * 25,
-    delay: Math.random() * 20,
-    rotation: Math.random() * 360,
-  }))
+    x: h,
+    size: 10 + (i % 3) * 4,
+    duration: 22 + (i % 4) * 6,
+    delay: i * 3,
+    rotation: i * 45,
+  }
+})
 
+export function LeafEffect() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {leaves.map((leaf) => (
-        <motion.div
+      {leafData.map((leaf) => (
+        <div
           key={leaf.id}
-          className="absolute"
+          className="absolute leaf-fall"
           style={{
             left: `${leaf.x}%`,
             top: '-10%',
             width: leaf.size,
             height: leaf.size * 1.4,
-          }}
-          animate={{
-            y: ['0vh', '120vh'],
-            x: [0, 30, -20, 10, 0],
-            rotate: [leaf.rotation, leaf.rotation + 720],
-            opacity: [0, 0.3, 0.2, 0.1, 0],
-          }}
-          transition={{
-            duration: leaf.duration,
-            repeat: Infinity,
-            delay: leaf.delay,
-            ease: 'linear',
+            animationDuration: `${leaf.duration}s`,
+            animationDelay: `${leaf.delay}s`,
           }}
         >
           <svg viewBox="0 0 12 18" fill="none" className="w-full h-full">
@@ -70,7 +48,7 @@ export function LeafEffect() {
               opacity="0.15"
             />
           </svg>
-        </motion.div>
+        </div>
       ))}
     </div>
   )

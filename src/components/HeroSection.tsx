@@ -1,10 +1,15 @@
 'use client'
 
-import { useEffect, useState, Suspense } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Hero3D } from './Hero3D'
+import dynamic from 'next/dynamic'
 import { PetalEffect } from './PetalEffect'
+
+const Hero3D = dynamic(() => import('./Hero3D').then(mod => ({ default: mod.Hero3D })), {
+  ssr: false,
+  loading: () => null,
+})
 
 export function HeroSection() {
   const [showLine, setShowLine] = useState(false)
@@ -33,9 +38,7 @@ export function HeroSection() {
 
       {/* 3D ambient particles */}
       <div className="absolute inset-0 opacity-30 md:opacity-50">
-        <Suspense fallback={null}>
-          <Hero3D />
-        </Suspense>
+        <Hero3D />
       </div>
       <PetalEffect />
 
