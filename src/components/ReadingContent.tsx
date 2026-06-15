@@ -25,8 +25,8 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
       {chapter.specialEffect === 'birds' && <BirdEffect />}
       {chapter.specialEffect === 'petals' && <PetalEffect />}
 
-      {/* Chapter content */}
-      <article className="relative z-10 max-w-[680px] mx-auto px-6 py-24 md:py-32">
+      {/* Chapter content - properly centered */}
+      <article className="relative z-10 w-full max-w-2xl lg:max-w-[680px] mx-auto px-8 md:px-12 py-28 md:py-36">
         {/* Section label */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -34,25 +34,25 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           transition={{ duration: 1 }}
           className="mb-12"
         >
-          <span className="text-[10px] tracking-[0.3em] uppercase text-[#A1A1AA]/40">
+          <span className="text-[10px] tracking-[0.3em] uppercase text-[#A1A1AA]/40 block text-center md:text-left">
             {chapter.section}
           </span>
-          <div className="mt-3 w-8 h-[1px] bg-[#B66A8A]/30" />
+          <div className="mt-3 w-8 h-[1px] bg-[#B66A8A]/30 mx-auto md:mx-0" />
         </motion.div>
 
-        {/* Title */}
+        {/* Title - centered on mobile, left on desktop */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.2 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-light mb-12 leading-tight text-[#F5F5F5]"
+          className="text-3xl sm:text-4xl md:text-5xl font-light mb-12 leading-tight text-[#F5F5F5] text-center md:text-left"
           style={{ fontFamily: 'var(--font-title)' }}
         >
           {chapter.title}
         </motion.h1>
 
-        {/* Content lines */}
-        <div className="space-y-4 md:space-y-5">
+        {/* Content lines - proper reading typography */}
+        <div className="space-y-5 md:space-y-6">
           {lines.map((line, index) => (
             <motion.p
               key={index}
@@ -63,7 +63,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 delay: 0.4 + index * 0.05,
                 ease: 'easeOut',
               }}
-              className="text-base md:text-lg leading-[1.9] text-[#F5F5F5]/85 font-light"
+              className="text-base md:text-lg leading-[1.9] text-[#F5F5F5]/85 font-light text-left"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               {line.startsWith('-') ? (
@@ -91,11 +91,11 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1.5 }}
-          className="my-16 flex items-center justify-center gap-3"
+          className="my-20 flex items-center justify-center gap-3"
         >
-          <div className="w-8 h-[1px] bg-[#B66A8A]/20" />
-          <div className="w-1 h-1 rounded-full bg-[#B66A8A]/30" />
-          <div className="w-8 h-[1px] bg-[#B66A8A]/20" />
+          <div className="w-12 h-[1px] bg-[#B66A8A]/20" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#B66A8A]/30" />
+          <div className="w-12 h-[1px] bg-[#B66A8A]/20" />
         </motion.div>
 
         {/* Support The Rose */}
@@ -103,7 +103,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
           <p className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/40 mb-4">
             If these words touched your heart
@@ -126,7 +126,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           transition={{ delay: 2, duration: 1 }}
           className="flex items-center justify-between border-t border-[#B66A8A]/10 pt-8"
         >
-          <div>
+          <div className="min-w-0 max-w-[45%]">
             {prev ? (
               <Link
                 href={`/${prev.sectionSlug}/${prev.slug}`}
@@ -135,7 +135,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1AA]/30 group-hover:text-[#A1A1AA]/60 transition-colors duration-500">
                   Previous
                 </span>
-                <span className="text-sm text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500">
+                <span className="text-sm text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500 truncate">
                   ← {prev.title}
                 </span>
               </Link>
@@ -143,7 +143,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
               <div />
             )}
           </div>
-          <div>
+          <div className="min-w-0 max-w-[45%]">
             {next ? (
               <Link
                 href={`/${next.sectionSlug}/${next.slug}`}
@@ -152,7 +152,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 <span className="text-[10px] tracking-[0.2em] uppercase text-[#A1A1AA]/30 group-hover:text-[#A1A1AA]/60 transition-colors duration-500">
                   Next
                 </span>
-                <span className="text-sm text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500">
+                <span className="text-sm text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500 truncate">
                   {next.title} →
                 </span>
               </Link>

@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { sections } from '@/content/book'
 
 const navItems = [
   { label: 'Beginning', href: '/beginning' },
@@ -37,7 +36,6 @@ export function Navigation() {
 
   return (
     <>
-      {/* Top bar */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
           scrolled || !isHome
@@ -45,25 +43,27 @@ export function Navigation() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="w-full h-16 flex items-center justify-between px-8 md:px-12 lg:px-16">
+          {/* Left brand - with proper margin */}
           <Link
             href="/"
-            className="text-sm tracking-[0.2em] uppercase font-light text-[#F5F5F5]/70 hover:text-[#B66A8A] transition-colors duration-500"
+            className="text-xs md:text-sm tracking-[0.2em] uppercase font-light text-[#F5F5F5]/70 hover:text-[#B66A8A] transition-colors duration-500 shrink-0"
           >
             <span className="hidden sm:inline">The Book of Rose</span>
             <span className="sm:hidden">Rose</span>
           </Link>
 
-          <div className="flex items-center gap-6">
-            {/* Desktop nav */}
-            <div className="hidden md:flex items-center gap-1">
+          {/* Right side: nav items + mobile trigger */}
+          <div className="flex items-center gap-4 md:gap-8">
+            {/* Desktop nav items - properly spaced */}
+            <div className="hidden md:flex items-center gap-2 lg:gap-4">
               {navItems.map((item) => {
                 const isActive = pathname.startsWith(item.href.split('/').slice(0, 2).join('/'))
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-1.5 text-xs tracking-[0.15em] uppercase transition-all duration-500 ${
+                    className={`px-3 lg:px-4 py-1.5 text-xs tracking-[0.15em] uppercase transition-all duration-500 whitespace-nowrap ${
                       isActive
                         ? 'text-[#B66A8A]'
                         : 'text-[#A1A1AA]/60 hover:text-[#F5F5F5]/80'

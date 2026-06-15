@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 interface Star {
@@ -13,6 +13,16 @@ interface Star {
 }
 
 export function StarEffect() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
+  }
+
   const stars: Star[] = Array.from({ length: 80 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,

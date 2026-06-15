@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useAnimation } from 'framer-motion'
 
 interface Petal {
@@ -14,6 +14,16 @@ interface Petal {
 }
 
 export function PetalEffect() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden" />
+  }
+
   const petals: Petal[] = Array.from({ length: 12 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,

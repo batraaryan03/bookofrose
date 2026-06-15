@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 interface Bird {
@@ -12,6 +13,16 @@ interface Bird {
 }
 
 export function BirdEffect() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
+  }
+
   const birds: Bird[] = Array.from({ length: 6 }, (_, i) => ({
     id: i,
     y: 20 + Math.random() * 60,

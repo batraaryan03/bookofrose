@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 interface Leaf {
@@ -12,6 +13,16 @@ interface Leaf {
 }
 
 export function LeafEffect() {
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
+  }
+
   const leaves: Leaf[] = Array.from({ length: 15 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
