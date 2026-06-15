@@ -5,6 +5,7 @@ import { LeftSidebar } from "@/components/LeftSidebar";
 import { RightSidebar } from "@/components/RightSidebar";
 import { PageTransition } from "@/components/PageTransition";
 import { MainContent } from "@/components/MainContent";
+import ClarityAnalytics from "@/components/ClarityAnalytics";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bookofrose.100xsystems.dev'
 
@@ -70,13 +71,14 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className="bg-[#050505] text-[#F5F5F5] min-h-screen font-[300] antialiased">
-        <SmoothScroll>
-          <LeftSidebar />
-          <RightSidebar />
-          <MainContent>
-            <PageTransition>{children}</PageTransition>
-          </MainContent>
-        </SmoothScroll>
+          <ClarityAnalytics />
+          <SmoothScroll>
+            <LeftSidebar />
+            <RightSidebar />
+            <MainContent>
+              <PageTransition>{children}</PageTransition>
+            </MainContent>
+          </SmoothScroll>
       </body>
     </html>
   );
