@@ -23,7 +23,7 @@ export function ChapterNav() {
   return (
     <section ref={ref} className="bg-[#050505] border-t border-[#B66A8A]/5 px-8 md:px-12 py-24 md:py-32">
       <motion.div style={{ opacity, y }} className="max-w-4xl mx-auto">
-        <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/40 block text-center mb-12">
+        <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/60 block text-center mb-12">
           Explore the Book
         </span>
 
@@ -37,13 +37,13 @@ export function ChapterNav() {
                 href={firstHref}
                 className="group p-6 md:p-8 rounded-xl border border-[#B66A8A]/10 hover:border-[#B66A8A]/30 bg-[#0B0B0B] hover:bg-[#B66A8A]/[0.03] transition-all duration-500 text-center"
               >
-                <span className="block text-xl md:text-2xl text-[#B66A8A]/50 group-hover:text-[#B66A8A]/70 transition-colors duration-500 mb-4">
+                <span className="block text-xl md:text-2xl text-[#B66A8A]/60 group-hover:text-[#B66A8A]/75 transition-colors duration-500 mb-4">
                   {meta.icon}
                 </span>
-                <h3 className="text-base md:text-lg tracking-[0.15em] uppercase text-[#F5F5F5]/70 group-hover:text-[#F5F5F5] transition-colors duration-500 mb-2 font-light">
+                <h3 className="text-base md:text-lg tracking-[0.15em] uppercase text-[#F5F5F5]/85 group-hover:text-[#F5F5F5] transition-colors duration-500 mb-2 font-light">
                   {section.title}
                 </h3>
-                <p className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/30 group-hover:text-[#A1A1AA]/50 transition-colors duration-500">
+                <p className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/45 group-hover:text-[#A1A1AA]/60 transition-colors duration-500">
                   {meta.desc || `${section.chapters.length} chapters`}
                 </p>
               </Link>

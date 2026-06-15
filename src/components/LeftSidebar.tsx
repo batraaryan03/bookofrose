@@ -50,7 +50,7 @@ export function LeftSidebar() {
           href="/"
           className="flex items-center justify-center h-20 w-full border-b border-[#B66A8A]/8 group"
         >
-          <span className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/40 group-hover:text-[#B66A8A]/70 transition-colors duration-500 leading-tight text-center px-2">
+          <span className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/55 group-hover:text-[#B66A8A]/70 transition-colors duration-500 leading-tight text-center px-2">
             Book<br />of Rose
           </span>
         </Link>
@@ -66,18 +66,18 @@ export function LeftSidebar() {
                 className={`w-full flex flex-col items-center gap-0.5 py-2.5 lg:py-3 px-2 transition-all duration-500 group ${
                   active
                     ? 'text-[#B66A8A]'
-                    : 'text-[#A1A1AA]/40 hover:text-[#A1A1AA]/70'
+                    : 'text-[#A1A1AA]/55 hover:text-[#A1A1AA]/75'
                 }`}
               >
                 <span className={`text-sm lg:text-base transition-all duration-500 ${
-                  active ? 'opacity-100' : 'opacity-50 group-hover:opacity-80'
+                  active ? 'opacity-100' : 'opacity-65 group-hover:opacity-85'
                 }`}>
                   {item.icon}
                 </span>
                 <span className={`text-[9px] lg:text-[10px] tracking-[0.1em] uppercase font-normal transition-all duration-500 ${
                   active
                     ? 'text-[#B66A8A]'
-                    : 'text-[#A1A1AA]/40 group-hover:text-[#A1A1AA]/60'
+                    : 'text-[#A1A1AA]/50 group-hover:text-[#A1A1AA]/70'
                 }`}>
                   {item.label}
                 </span>
@@ -90,7 +90,7 @@ export function LeftSidebar() {
         <div className="h-16 flex items-center justify-center border-t border-[#B66A8A]/8 w-full">
           <Link
             href="/support"
-            className="text-[10px] tracking-[0.15em] uppercase text-[#A1A1AA]/25 hover:text-[#B66A8A]/60 transition-colors duration-500"
+            className="text-[10px] tracking-[0.15em] uppercase text-[#A1A1AA]/40 hover:text-[#B66A8A]/60 transition-colors duration-500"
           >
             🕊 Support
           </Link>
@@ -155,7 +155,7 @@ export function LeftSidebar() {
                     className={`flex items-center gap-3 text-base tracking-[0.15em] font-normal transition-colors duration-500 ${
                       isActive(item.href)
                         ? 'text-[#B66A8A]'
-                        : 'text-[#F5F5F5]/70 hover:text-[#F5F5F5]'
+                        : 'text-[#F5F5F5]/80 hover:text-[#F5F5F5]'
                     }`}
                     onClick={() => setIsOpen(false)}
                   >

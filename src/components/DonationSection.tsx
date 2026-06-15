@@ -21,7 +21,7 @@ export function DonationSection() {
       <motion.div style={{ opacity, y }} className="max-w-2xl mx-auto text-center">
         {/* Handwritten quote */}
         <p
-          className="text-xl md:text-2xl text-[#B66A8A]/60 mb-12 handwriting"
+          className="text-xl md:text-2xl text-[#B66A8A]/70 mb-12 handwriting"
         >
           &ldquo;If these words touched your heart,<br />leave a flower behind.&rdquo;
         </p>
@@ -30,7 +30,7 @@ export function DonationSection() {
           Leave a Flower
         </h2>
 
-        <p className="text-base md:text-lg text-[#A1A1AA]/60 mb-12 leading-relaxed max-w-md mx-auto">
+        <p className="text-base md:text-lg text-[#A1A1AA]/70 mb-12 leading-relaxed max-w-md mx-auto">
           The Book of Rose was written from the heart, offered freely to the world.
           If it brought light to your journey, your support helps this message reach
           those who need it most.
@@ -46,7 +46,7 @@ export function DonationSection() {
               <span className="block text-lg md:text-xl text-[#F5F5F5]/80 group-hover:text-[#F5F5F5] transition-colors duration-500">
                 {amount.label}
               </span>
-              <span className="block text-xs text-[#A1A1AA]/40 mt-2">
+              <span className="block text-xs text-[#A1A1AA]/55 mt-2">
                 {amount.description}
               </span>
             </button>
@@ -58,12 +58,12 @@ export function DonationSection() {
           <input
             type="number"
             placeholder="Custom amount (₹)"
-            className="w-56 px-5 py-3 bg-transparent border border-[#B66A8A]/20 rounded-lg text-center text-base text-[#F5F5F5]/70 placeholder-[#A1A1AA]/30 focus:outline-none focus:border-[#B66A8A]/50 transition-all duration-500"
+            className="w-56 px-5 py-3 bg-transparent border border-[#B66A8A]/20 rounded-lg text-center text-base text-[#F5F5F5]/85 placeholder-[#A1A1AA]/45 focus:outline-none focus:border-[#B66A8A]/50 transition-all duration-500"
           />
-          <button className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-4">
+          <button className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500 mt-4">
             Support The Rose
           </button>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/20 mt-4">
+          <p className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/40 mt-4">
             Secure payment coming soon
           </p>
         </div>

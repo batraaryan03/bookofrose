@@ -141,10 +141,10 @@ export function CoverReveal() {
           style={{ opacity, y }}
           className="text-center space-y-4"
         >
-          <p className="text-sm md:text-base tracking-[0.25em] uppercase text-[#A1A1AA]/50 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm md:text-base tracking-[0.25em] uppercase text-[#A1A1AA]/65 max-w-lg mx-auto leading-relaxed">
             A philosophical journey through silence, love, dreams, and the heart
           </p>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/30">
+          <p className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/45">
             First Edition — 2024
           </p>
         </motion.div>

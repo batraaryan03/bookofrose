@@ -13,14 +13,14 @@ export function FooterSection() {
         </h2>
 
         {/* Tagline */}
-        <p className="mt-4 text-sm tracking-[0.25em] uppercase text-[#B66A8A]/40 font-light">
+        <p className="mt-4 text-sm tracking-[0.25em] uppercase text-[#B66A8A]/55 font-light">
           Whispers of Pure Heart
         </p>
 
         {/* Small decorative dot */}
         <div className="w-1 h-1 rounded-full bg-[#B66A8A]/30 mx-auto mt-10 mb-8" />
 
-        <p className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/20">
+        <p className="text-xs tracking-[0.15em] uppercase text-[#A1A1AA]/40">
           &copy; {new Date().getFullYear()} Aryan Batra. All rights reserved.
         </p>
       </div>

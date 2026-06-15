@@ -40,23 +40,23 @@ export default function NotFound() {
             animate={{ opacity: 1 }}
             transition={{ duration: 2, ease: 'easeOut' }}
           >
-            <p className="text-7xl md:text-8xl font-light text-[#A1A1AA]/20 mb-8">
+            <p className="text-7xl md:text-8xl font-light text-[#A1A1AA]/35 mb-8">
               —
             </p>
 
-            <h1 className="text-xl md:text-2xl font-light text-[#A1A1AA]/60 mb-6 leading-relaxed">
+            <h1 className="text-xl md:text-2xl font-light text-[#A1A1AA]/75 mb-6 leading-relaxed">
               This page does not exist.
             </h1>
 
             <div className="w-12 h-[1px] bg-[#B66A8A]/20 mx-auto my-8" />
 
-            <p className="text-base md:text-lg text-[#A1A1AA]/40 leading-relaxed italic">
+            <p className="text-base md:text-lg text-[#A1A1AA]/55 leading-relaxed italic">
               &ldquo;Neither a path nor a secret.<br />
               Beyond theories. Nought a prescription.<br />
               Nothing to teach. And nothing to know.&rdquo;
             </p>
 
-            <p className="text-sm text-[#A1A1AA]/20 mt-8 leading-relaxed handwriting">
+            <p className="text-sm text-[#A1A1AA]/70 mt-8 leading-relaxed handwriting">
               Perhaps you were meant to wander elsewhere.
             </p>
           </motion.div>
@@ -72,7 +72,7 @@ export default function NotFound() {
           >
             <Link
               href="/"
-              className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500"
+              className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500"
             >
               Return to the Beginning
             </Link>

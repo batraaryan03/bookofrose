@@ -34,7 +34,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           transition={{ duration: 1 }}
           className="mb-12 text-center"
         >
-          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/40">
+          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/60">
             {chapter.section}
           </span>
           <div className="mt-4 w-12 h-[1px] bg-[#B66A8A]/30 mx-auto" />
@@ -62,18 +62,18 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 delay: 0.3 + index * 0.04,
                 ease: 'easeOut',
               }}
-              className="text-lg md:text-xl lg:text-2xl leading-[2] text-[#F5F5F5]/85 font-light text-center"
+              className="text-lg md:text-xl lg:text-2xl leading-[2] text-[#F5F5F5] font-light text-center"
             >
               {line.startsWith('-') ? (
-                <span className="block text-center text-[#B66A8A]/60 italic mt-6">{line}</span>
+                <span className="block text-center text-[#B66A8A]/70 italic mt-6">{line}</span>
               ) : line.startsWith('O,') || line.startsWith('O ') || line.startsWith('Sparrow') || line.startsWith('Rose') || line.startsWith('Saint') || line.startsWith('Lily') || line.startsWith('Sofia') || line.startsWith('Old man') ? (
-                <span className="text-[#B66A8A]/70">{line}</span>
+                <span className="text-[#B66A8A]/80">{line}</span>
               ) : line.includes(' : ') ? (
                 <span>
-                  <span className="text-[#B66A8A]/60 text-sm md:text-base tracking-[0.1em] uppercase">
+                  <span className="text-[#B66A8A]/70 text-sm md:text-base tracking-[0.1em] uppercase">
                     {line.split(' : ')[0]}
                   </span>
-                  <span className="text-[#F5F5F5]/70">
+                  <span className="text-[#F5F5F5]/85">
                     {' : '}{line.split(' : ').slice(1).join(' : ')}
                   </span>
                 </span>
@@ -103,12 +103,12 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           transition={{ delay: 1.5, duration: 1 }}
           className="text-center mb-24"
         >
-          <p className="text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/40 mb-6">
+          <p className="text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/60 mb-6">
             If these words touched your heart
           </p>
           <Link
             href="/support"
-            className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-4"
+            className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500 mt-4"
           >
             Leave a Flower
           </Link>
@@ -127,10 +127,10 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 href={`/${prev.sectionSlug}/${prev.slug}`}
                 className="group flex flex-col items-start gap-1"
               >
-                <span className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/30 group-hover:text-[#A1A1AA]/60 transition-colors duration-500">
+                <span className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/50 group-hover:text-[#A1A1AA]/70 transition-colors duration-500">
                   Previous
                 </span>
-                <span className="text-base text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500 truncate">
+                <span className="text-base text-[#A1A1AA]/75 group-hover:text-[#F5F5F5]/90 transition-colors duration-500 truncate">
                   ← {prev.title}
                 </span>
               </Link>
@@ -144,10 +144,10 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
                 href={`/${next.sectionSlug}/${next.slug}`}
                 className="group flex flex-col items-end gap-1 text-right"
               >
-                <span className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/30 group-hover:text-[#A1A1AA]/60 transition-colors duration-500">
+                <span className="text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/50 group-hover:text-[#A1A1AA]/70 transition-colors duration-500">
                   Next
                 </span>
-                <span className="text-base text-[#A1A1AA]/60 group-hover:text-[#F5F5F5]/80 transition-colors duration-500 truncate">
+                <span className="text-base text-[#A1A1AA]/75 group-hover:text-[#F5F5F5]/90 transition-colors duration-500 truncate">
                   {next.title} →
                 </span>
               </Link>

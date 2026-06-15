@@ -26,7 +26,7 @@ export default function WanderPage() {
           transition={{ duration: 1 }}
           className="mb-12"
         >
-          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/40">
+          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/60">
             Wander
           </span>
           <div className="mt-4 w-12 h-[1px] bg-[#B66A8A]/30 mx-auto" />
@@ -45,7 +45,7 @@ export default function WanderPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="text-base md:text-lg text-[#A1A1AA]/60 mb-20"
+          className="text-base md:text-lg text-[#A1A1AA]/70 mb-20"
         >
           Open the book at a random page.<br />
           Let the words find you when you need them.
@@ -61,12 +61,12 @@ export default function WanderPage() {
               transition={{ duration: 0.8 }}
               className="mb-16"
             >
-              <p className="text-sm tracking-[0.2em] uppercase text-[#B66A8A]/50 mb-8">
+              <p className="text-sm tracking-[0.2em] uppercase text-[#B66A8A]/60 mb-8">
                 From &ldquo;{passage.chapter.title}&rdquo; — {passage.chapter.section}
               </p>
 
               <blockquote className="max-w-xl mx-auto">
-                <p className="text-xl md:text-2xl lg:text-3xl leading-[1.8] text-[#F5F5F5]/80 italic">
+                <p className="text-xl md:text-2xl lg:text-3xl leading-[1.8] text-[#F5F5F5]/90 italic">
                   &ldquo;{passage.line}&rdquo;
                 </p>
               </blockquote>
@@ -74,7 +74,7 @@ export default function WanderPage() {
               <div className="mt-8">
                 <Link
                   href={`/${passage.chapter.sectionSlug}/${passage.chapter.slug}`}
-                  className="text-sm tracking-[0.2em] uppercase text-[#B66A8A]/40 hover:text-[#B66A8A]/70 transition-colors duration-500"
+                  className="text-sm tracking-[0.2em] uppercase text-[#B66A8A]/55 hover:text-[#B66A8A]/75 transition-colors duration-500"
                 >
                   Read full chapter →
                 </Link>
@@ -88,7 +88,7 @@ export default function WanderPage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 1 }}
           onClick={wander}
-          className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-8"
+          className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500 mt-8"
         >
           Wander Again
         </motion.button>
@@ -101,7 +101,7 @@ export default function WanderPage() {
 
         <Link
           href="/"
-          className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/30 hover:text-[#B66A8A]/50 transition-colors duration-500"
+          className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/50 hover:text-[#B66A8A]/65 transition-colors duration-500"
         >
           ← Return Home
         </Link>

@@ -14,7 +14,7 @@ export default function AboutPage() {
           transition={{ duration: 1 }}
           className="mb-12"
         >
-          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/40">
+          <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/60">
             About
           </span>
           <div className="mt-4 w-12 h-[1px] bg-[#B66A8A]/30 mx-auto" />
@@ -33,7 +33,7 @@ export default function AboutPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="text-lg md:text-xl lg:text-2xl leading-[2] text-[#F5F5F5]/80 mb-10"
+          className="text-lg md:text-xl lg:text-2xl leading-[2] text-[#F5F5F5] mb-10"
         >
           The Book of Rose is not a book you read. It is a book you feel.
         </motion.p>
@@ -42,7 +42,7 @@ export default function AboutPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.7 }}
-          className="text-base md:text-lg leading-[2] text-[#F5F5F5]/70 mb-8"
+          className="text-base md:text-lg leading-[2] text-[#F5F5F5]/90 mb-8"
         >
           It was written in silence, in the spaces between thoughts, in the moments
           when the heart speaks louder than the mind. It does not teach. It does not
@@ -53,7 +53,7 @@ export default function AboutPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.9 }}
-          className="text-base md:text-lg leading-[2] text-[#F5F5F5]/70 mb-10"
+          className="text-base md:text-lg leading-[2] text-[#F5F5F5]/90 mb-10"
         >
           The Rose is a metaphor for the heart — pure, vulnerable, beautiful in its
           impermanence. The Sparrow is the soul that seeks. The Diary is the raw,
@@ -66,7 +66,7 @@ export default function AboutPage() {
           transition={{ duration: 1, delay: 1.1 }}
           className="border-t border-b border-[#B66A8A]/20 py-8 my-16"
         >
-          <p className="text-lg md:text-xl leading-relaxed text-[#B66A8A]/60 italic">
+          <p className="text-lg md:text-xl leading-relaxed text-[#B66A8A]/70 italic">
             &ldquo;Let yours heart guide you. Let silence speak for you. And let shadows show you the way.&rdquo;
           </p>
         </motion.blockquote>
@@ -79,7 +79,7 @@ export default function AboutPage() {
         >
           <Link
             href="/beginning"
-            className="text-base tracking-[0.25em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500"
+            className="text-base tracking-[0.25em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500"
           >
             Enter The Book
           </Link>

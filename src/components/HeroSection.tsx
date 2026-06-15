@@ -64,7 +64,7 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={showAuthor ? { opacity: 1 } : {}}
           transition={{ duration: 1.2, ease: 'easeOut' }}
-          className="mt-6 md:mt-8 text-xs sm:text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/80"
+          className="mt-6 md:mt-8 text-xs sm:text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/90"
         >
           By Aryan Batra
         </motion.p>
@@ -78,7 +78,7 @@ export function HeroSection() {
         >
           <Link
             href="/beginning"
-            className="text-base md:text-lg tracking-[0.3em] uppercase text-[#A1A1AA]/60 hover:text-[#F5F5F5] transition-colors duration-500 font-light"
+            className="text-base md:text-lg tracking-[0.3em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 font-light"
           >
             Enter The Book
           </Link>
@@ -92,7 +92,7 @@ export function HeroSection() {
         transition={{ delay: 4.5, duration: 1.5 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
       >
-        <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/30">
+        <span className="text-xs tracking-[0.3em] uppercase text-[#A1A1AA]/50">
           Scroll
         </span>
         <motion.div

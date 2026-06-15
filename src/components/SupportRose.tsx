@@ -21,7 +21,7 @@ export function SupportRose() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5 }}
-          className="text-xl md:text-2xl text-[#B66A8A]/60 mb-12 handwriting"
+          className="text-xl md:text-2xl text-[#B66A8A]/70 mb-12 handwriting"
         >
           &ldquo;If these words touched your heart,<br />leave a flower behind.&rdquo;
         </motion.p>
@@ -39,7 +39,7 @@ export function SupportRose() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.6 }}
-          className="text-base md:text-lg text-[#A1A1AA]/60 mb-16 leading-relaxed max-w-md mx-auto"
+          className="text-base md:text-lg text-[#A1A1AA]/70 mb-16 leading-relaxed max-w-md mx-auto"
         >
           The Book of Rose was written from the heart, offered freely to the world.
           If it brought light to your journey, your support helps this message reach
@@ -63,7 +63,7 @@ export function SupportRose() {
               <span className="block text-lg md:text-xl text-[#F5F5F5]/80 group-hover:text-[#F5F5F5] transition-colors duration-500">
                 {amount.label}
               </span>
-              <span className="block text-xs text-[#A1A1AA]/40 mt-2">
+              <span className="block text-xs text-[#A1A1AA]/55 mt-2">
                 {amount.description}
               </span>
             </button>
@@ -80,7 +80,7 @@ export function SupportRose() {
           <input
             type="number"
             placeholder="Custom amount (₹)"
-            className="w-56 px-5 py-3 bg-transparent border border-[#B66A8A]/20 rounded-lg text-center text-base text-[#F5F5F5]/70 placeholder-[#A1A1AA]/30 focus:outline-none focus:border-[#B66A8A]/50 transition-all duration-500"
+            className="w-56 px-5 py-3 bg-transparent border border-[#B66A8A]/20 rounded-lg text-center text-base text-[#F5F5F5]/85 placeholder-[#A1A1AA]/45 focus:outline-none focus:border-[#B66A8A]/50 transition-all duration-500"
           />
         </motion.div>
 
@@ -90,7 +90,7 @@ export function SupportRose() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5 }}
         >
-          <button className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-4">
+          <button className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/80 hover:text-[#F5F5F5] transition-colors duration-500 mt-4">
             Support The Rose
           </button>
         </motion.div>
@@ -100,7 +100,7 @@ export function SupportRose() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 2 }}
-          className="mt-12 text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/20"
+          className="mt-12 text-xs tracking-[0.2em] uppercase text-[#A1A1AA]/40"
         >
           Secure payment coming soon
         </motion.p>
@@ -114,7 +114,7 @@ export function SupportRose() {
         >
           <a
             href="/beginning"
-            className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/40 hover:text-[#B66A8A]/60 transition-colors duration-500"
+            className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/55 hover:text-[#B66A8A]/70 transition-colors duration-500"
           >
             ← Return to the Book
           </a>
