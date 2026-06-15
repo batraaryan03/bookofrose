@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { petalVertexShader, petalFragmentShader } from '@/shaders/petal'
 
-const PETAL_COUNT = 12
+const PETAL_COUNT = 24
 
 function deterministicRandom(seed: number) {
   const h = ((seed * 2654435761) >>> 0) / 4294967296

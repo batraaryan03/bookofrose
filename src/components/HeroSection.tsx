@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { getRandomLine } from '@/content/book'
 
 const EffectsCanvas = dynamic(() => import('./EffectsCanvas').then(mod => ({ default: mod.EffectsCanvas })), {
   ssr: false,
@@ -17,8 +16,13 @@ export function HeroSection() {
   const [showAuthor, setShowAuthor] = useState(false)
   const [showQuote, setShowQuote] = useState(false)
   const [showCTA, setShowCTA] = useState(false)
+  const [quote, setQuote] = useState<{ line: string } | null>(null)
 
-  const randomPassage = useMemo(() => getRandomLine(), [])
+  useEffect(() => {
+    import('@/content/book').then(({ getRandomLine }) => {
+      setQuote(getRandomLine())
+    })
+  }, [])
 
   useEffect(() => {
     const t1 = setTimeout(() => setShowTitle(true), 800)
@@ -75,9 +79,11 @@ export function HeroSection() {
           transition={{ duration: 1.5, ease: 'easeOut' }}
           className="mt-10 md:mt-14 max-w-lg mx-auto"
         >
-          <blockquote className="text-sm md:text-base leading-[2] text-[#A1A1AA]/60 italic text-center">
-            &ldquo;{randomPassage.line}&rdquo;
-          </blockquote>
+          {quote && (
+            <blockquote className="text-sm md:text-base leading-[2] text-[#A1A1AA]/60 italic text-center">
+              &ldquo;{quote.line}&rdquo;
+            </blockquote>
+          )}
         </motion.div>
 
         <motion.div

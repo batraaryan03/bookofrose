@@ -8,10 +8,9 @@ import * as THREE from 'three'
 const RoseMesh = lazy(() => import('@/components/Hero3D').then(m => ({ default: m.RoseMesh })))
 const PetalScene = lazy(() => import('@/components/PetalEffect').then(m => ({ default: m.PetalScene })))
 const LeafScene = lazy(() => import('@/components/LeafEffect').then(m => ({ default: m.LeafScene })))
-const BirdScene = lazy(() => import('@/components/BirdEffect').then(m => ({ default: m.BirdScene })))
 
 
-export type EffectType = 'rose' | 'petals' | 'leaves' | 'birds' | 'stars'
+export type EffectType = 'rose' | 'petals' | 'leaves'
 
 interface EffectsCanvasProps {
   effects: EffectType[]
@@ -25,7 +24,6 @@ function EffectSelector({ effects }: { effects: EffectType[] }) {
       {effects.includes('rose') && <RoseMesh />}
       {effects.includes('petals') && <PetalScene />}
       {effects.includes('leaves') && <LeafScene />}
-      {effects.includes('birds') && <BirdScene />}
     </>
   )
 }

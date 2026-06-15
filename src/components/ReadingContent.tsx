@@ -22,7 +22,7 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
 
   const chapterEffects: string[] = []
   if (chapter.specialEffect === 'leaves') chapterEffects.push('leaves')
-  if (chapter.specialEffect === 'birds') chapterEffects.push('birds')
+  if (chapter.specialEffect === 'birds') chapterEffects.push('petals')
   if (chapter.specialEffect === 'petals') chapterEffects.push('petals')
 
   return (

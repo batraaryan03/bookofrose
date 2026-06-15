@@ -21,9 +21,9 @@ export function SupportRose() {
 
   return (
     <div className="relative min-h-screen bg-[#050505] overflow-hidden">
-      {/* Birds background */}
-      <div className="absolute inset-0 opacity-60 pointer-events-none">
-        <EffectsCanvas effects={['birds']} />
+      {/* Falling petals background */}
+      <div className="absolute inset-0 opacity-40 pointer-events-none">
+        <EffectsCanvas effects={['petals']} />
       </div>
 
       {/* Ambient glow */}
