@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
+import { getRandomLine } from '@/content/book'
 
 const EffectsCanvas = dynamic(() => import('./EffectsCanvas').then(mod => ({ default: mod.EffectsCanvas })), {
   ssr: false,
@@ -14,15 +15,19 @@ export function HeroSection() {
   const [showTitle, setShowTitle] = useState(false)
   const [showSubtitle, setShowSubtitle] = useState(false)
   const [showAuthor, setShowAuthor] = useState(false)
+  const [showQuote, setShowQuote] = useState(false)
   const [showCTA, setShowCTA] = useState(false)
+
+  const randomPassage = useMemo(() => getRandomLine(), [])
 
   useEffect(() => {
     const t1 = setTimeout(() => setShowTitle(true), 800)
     const t2 = setTimeout(() => setShowSubtitle(true), 1800)
     const t3 = setTimeout(() => setShowAuthor(true), 2800)
-    const t4 = setTimeout(() => setShowCTA(true), 3800)
+    const t4 = setTimeout(() => setShowQuote(true), 3500)
+    const t5 = setTimeout(() => setShowCTA(true), 4500)
     return () => {
-      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4)
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); clearTimeout(t5)
     }
   }, [])
 
@@ -65,10 +70,21 @@ export function HeroSection() {
         </motion.p>
 
         <motion.div
+          initial={{ opacity: 0 }}
+          animate={showQuote ? { opacity: 1 } : {}}
+          transition={{ duration: 1.5, ease: 'easeOut' }}
+          className="mt-10 md:mt-14 max-w-lg mx-auto"
+        >
+          <blockquote className="text-sm md:text-base leading-[2] text-[#A1A1AA]/60 italic text-center">
+            &ldquo;{randomPassage.line}&rdquo;
+          </blockquote>
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={showCTA ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="mt-16 md:mt-20"
+          className="mt-10 md:mt-14"
         >
           <Link
             href="/beginning"

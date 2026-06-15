@@ -50,11 +50,11 @@ precision highp float;
 varying vec2 vUv;
 
 void main() {
-  vec3 color = vec3(0.12, 0.08, 0.1);
+  vec3 color = vec3(0.4, 0.25, 0.35);
 
-  float edgeFade = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
-  float tipFade = smoothstep(0.0, 0.15, vUv.y) * smoothstep(1.0, 0.85, vUv.y);
-  float alpha = 0.18 * edgeFade * tipFade;
+  float edgeFade = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
+  float tipFade = smoothstep(0.0, 0.1, vUv.y) * smoothstep(1.0, 0.9, vUv.y);
+  float alpha = 0.5 * edgeFade * tipFade;
 
   if (alpha < 0.01) discard;
 

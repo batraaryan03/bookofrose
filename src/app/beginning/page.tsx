@@ -1,5 +1,5 @@
-import { ChapterPage } from "@/components/ChapterPage";
+import { BeginningPage } from "@/components/BeginningPage";
 
-export default function BeginningPage() {
-  return <ChapterPage sectionSlug="beginning" slug="beginning" />;
+export default function Page() {
+  return <BeginningPage />;
 }

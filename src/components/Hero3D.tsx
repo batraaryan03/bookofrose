@@ -63,13 +63,13 @@ void main() {
   float d1 = max(dot(n, ld1), 0.0);
   float d2 = max(dot(n, ld2), 0.0);
   vec3 hd = normalize(ld1 + vd);
-  float sp = pow(max(dot(n, hd), 0.0), 20.0);
+  float sp = pow(max(dot(n, hd), 0.0), 24.0);
   float fr = pow(1.0 - max(dot(n, vd), 0.0), 3.0);
   vec3 base = mix(uColor1, uColor2, vUv.y * 0.5 + 0.25);
-  vec3 col = base * 0.15 + base * (d1 * 0.65 + d2 * 0.25) + vec3(1.0, 0.95, 0.95) * sp * 0.2 + uColor2 * fr * 0.3;
+  vec3 col = base * 0.18 + base * (d1 * 0.6 + d2 * 0.3) + vec3(1.0, 0.9, 0.9) * sp * 0.25 + vec3(1.0, 0.3, 0.35) * fr * 0.25;
   float ef = smoothstep(0.0, 0.1, vUv.x) * smoothstep(1.0, 0.9, vUv.x);
   float tf = smoothstep(0.0, 0.15, vUv.y) * smoothstep(1.0, 0.7, vUv.y);
-  gl_FragColor = vec4(col, ef * tf * 0.92);
+  gl_FragColor = vec4(col, ef * tf * 0.95);
 }
 `
 
@@ -92,9 +92,9 @@ void main() {
   vec3 vd = normalize(cameraPosition - vWorldPos);
   vec3 ld = normalize(vec3(2.0, 3.0, 2.5));
   float d = max(dot(n, ld), 0.0);
-  vec3 base = vec3(0.8, 0.3, 0.5);
+  vec3 base = vec3(0.65, 0.08, 0.12);
   float fr = pow(1.0 - max(dot(n, vd), 0.0), 3.0);
-  vec3 col = base * 0.25 + base * d * 0.65 + vec3(1.0, 0.6, 0.75) * fr * 0.3;
+  vec3 col = base * 0.25 + base * d * 0.65 + vec3(0.9, 0.2, 0.25) * fr * 0.3;
   gl_FragColor = vec4(col, 0.95);
 }
 `
@@ -105,14 +105,14 @@ function RosePetals() {
   const petalGeo = useMemo(() => createPetalGeometry(), [])
 
   const petalUniforms = useMemo(() => {
-    const lp = new THREE.Color(0.95, 0.55, 0.7)
-    const dr = new THREE.Color(0.75, 0.3, 0.5)
-    const pp = new THREE.Color(1.0, 0.82, 0.88)
+    const deepRed = new THREE.Color(0.7, 0.08, 0.12)
+    const richRed = new THREE.Color(0.85, 0.12, 0.18)
+    const softRed = new THREE.Color(0.92, 0.25, 0.3)
     return Array.from({ length: PETAL_COUNT }, (_, i) => {
       const l = i / PETAL_COUNT
       return {
-        uColor1: { value: dr.clone().lerp(lp, l) },
-        uColor2: { value: lp.clone().lerp(pp, l * 0.5) },
+        uColor1: { value: deepRed.clone().lerp(richRed, l) },
+        uColor2: { value: richRed.clone().lerp(softRed, l * 0.4) },
         uCurl: { value: 0.3 },
       }
     })
