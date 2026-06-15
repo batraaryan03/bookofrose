@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { LeftSidebar } from "@/components/LeftSidebar";
 import { RightSidebar } from "@/components/RightSidebar";
 import { PageTransition } from "@/components/PageTransition";
+import { MainContent } from "@/components/MainContent";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bookofrose.100xsystems.dev'
 
@@ -72,9 +73,9 @@ export default function RootLayout({
         <SmoothScroll>
           <LeftSidebar />
           <RightSidebar />
-          <main className="relative z-10 pt-14 md:pt-0 lg:pr-[200px] xl:pr-[240px]">
+          <MainContent>
             <PageTransition>{children}</PageTransition>
-          </main>
+          </MainContent>
         </SmoothScroll>
       </body>
     </html>

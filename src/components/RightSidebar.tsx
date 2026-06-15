@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { getSection } from '@/content/book'
 
-const sectionSlugs = ['beginning', 'insights', 'stories', 'poems', 'sparrow', 'diary']
+const sectionSlugs = ['insights', 'stories', 'poems', 'sparrow', 'diary']
 
 export function RightSidebar() {
   const pathname = usePathname()

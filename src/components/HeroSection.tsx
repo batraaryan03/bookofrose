@@ -4,45 +4,37 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { PetalEffect } from './PetalEffect'
 
-const Hero3D = dynamic(() => import('./Hero3D').then(mod => ({ default: mod.Hero3D })), {
+const EffectsCanvas = dynamic(() => import('./EffectsCanvas').then(mod => ({ default: mod.EffectsCanvas })), {
   ssr: false,
   loading: () => null,
 })
 
 export function HeroSection() {
-  const [showLine, setShowLine] = useState(false)
   const [showTitle, setShowTitle] = useState(false)
   const [showSubtitle, setShowSubtitle] = useState(false)
   const [showAuthor, setShowAuthor] = useState(false)
   const [showCTA, setShowCTA] = useState(false)
 
   useEffect(() => {
-    const t1 = setTimeout(() => setShowLine(true), 300)
-    const t2 = setTimeout(() => setShowTitle(true), 800)
-    const t3 = setTimeout(() => setShowSubtitle(true), 1800)
-    const t4 = setTimeout(() => setShowAuthor(true), 2800)
-    const t5 = setTimeout(() => setShowCTA(true), 3800)
+    const t1 = setTimeout(() => setShowTitle(true), 800)
+    const t2 = setTimeout(() => setShowSubtitle(true), 1800)
+    const t3 = setTimeout(() => setShowAuthor(true), 2800)
+    const t4 = setTimeout(() => setShowCTA(true), 3800)
     return () => {
-      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3)
-      clearTimeout(t4); clearTimeout(t5)
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4)
     }
   }, [])
 
   return (
     <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-[#050505]">
-      {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#0B0B0B] to-[#050505]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#B66A8A]/5 blur-[120px]" />
 
-      {/* 3D ambient particles */}
-      <div className="absolute inset-0 opacity-30 md:opacity-50">
-        <Hero3D />
+      <div className="absolute inset-0 opacity-40 md:opacity-60">
+        <EffectsCanvas effects={['rose', 'petals']} />
       </div>
-      <PetalEffect />
 
-      {/* Content - FULLY CENTERED */}
       <div className="relative z-20 flex flex-col items-center justify-center px-8 md:px-12 text-center">
 
         <motion.h1
@@ -72,7 +64,6 @@ export function HeroSection() {
           By Aryan Batra
         </motion.p>
 
-        {/* ENTER THE BOOK */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={showCTA ? { opacity: 1, y: 0 } : {}}
@@ -88,7 +79,6 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

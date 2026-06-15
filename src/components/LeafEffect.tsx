@@ -1,55 +1,98 @@
-interface Leaf {
-  id: number
-  x: number
-  size: number
-  duration: number
-  delay: number
-  rotation: number
+'use client'
+
+import { useRef, useMemo, useEffect } from 'react'
+import { useFrame } from '@react-three/fiber'
+import * as THREE from 'three'
+import { leafVertexShader, leafFragmentShader } from '@/shaders/leaf'
+
+const LEAF_COUNT = 8
+
+function deterministicRandom(seed: number) {
+  const h = ((seed * 2654435761) >>> 0) / 4294967296
+  return h
 }
 
-const leafData: Leaf[] = Array.from({ length: 8 }, (_, i) => {
-  const h = ((i * 2654435761) >>> 0) % 100
-  return {
-    id: i,
-    x: h,
-    size: 10 + (i % 3) * 4,
-    duration: 22 + (i % 4) * 6,
-    delay: i * 3,
-    rotation: i * 45,
-  }
-})
+function createLeafGeometry() {
+  const geo = new THREE.PlaneGeometry(0.25, 0.55, 8, 14)
+  const positions = geo.attributes.position
+  const uvs = geo.attributes.uv
 
-export function LeafEffect() {
+  for (let i = 0; i < positions.count; i++) {
+    const v = uvs.getY(i)
+    const x = positions.getX(i)
+    const leafWidth = Math.sin(v * Math.PI) * (1.0 - v * 0.2)
+    positions.setX(i, x * leafWidth)
+  }
+
+  geo.computeVertexNormals()
+  return geo
+}
+
+export function LeafScene() {
+  const meshRef = useRef<THREE.InstancedMesh>(null!)
+  const matRef = useRef<THREE.ShaderMaterial>(null!)
+
+  const geometry = useMemo(() => {
+    const geo = createLeafGeometry()
+
+    const off = new Float32Array(LEAF_COUNT * 3)
+    const spd = new Float32Array(LEAF_COUNT)
+    const sw = new Float32Array(LEAF_COUNT)
+    const ph = new Float32Array(LEAF_COUNT)
+
+    for (let i = 0; i < LEAF_COUNT; i++) {
+      off[i * 3] = deterministicRandom(i * 3)
+      off[i * 3 + 1] = deterministicRandom(i * 3 + 1) * 14 - 7
+      off[i * 3 + 2] = deterministicRandom(i * 3 + 2)
+      spd[i] = 0.3 + deterministicRandom(i * 5) * 0.6
+      sw[i] = 0.3 + deterministicRandom(i * 7) * 1.0
+      ph[i] = deterministicRandom(i * 11) * Math.PI * 2
+    }
+
+    geo.setAttribute('instanceOffset', new THREE.InstancedBufferAttribute(off, 3))
+    geo.setAttribute('instanceSpeed', new THREE.InstancedBufferAttribute(spd, 1))
+    geo.setAttribute('instanceSway', new THREE.InstancedBufferAttribute(sw, 1))
+    geo.setAttribute('instancePhase', new THREE.InstancedBufferAttribute(ph, 1))
+
+    return geo
+  }, [])
+
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+    }),
+    [],
+  )
+
+  useEffect(() => {
+    if (meshRef.current) {
+      const dummy = new THREE.Object3D()
+      for (let i = 0; i < LEAF_COUNT; i++) {
+        dummy.position.set(0, 0, 0)
+        dummy.updateMatrix()
+        meshRef.current.setMatrixAt(i, dummy.matrix)
+      }
+      meshRef.current.instanceMatrix.needsUpdate = true
+    }
+  }, [])
+
+  useFrame((_, delta) => {
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value += delta
+    }
+  })
+
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {leafData.map((leaf) => (
-        <div
-          key={leaf.id}
-          className="absolute leaf-fall"
-          style={{
-            left: `${leaf.x}%`,
-            top: '-10%',
-            width: leaf.size,
-            height: leaf.size * 1.4,
-            animationDuration: `${leaf.duration}s`,
-            animationDelay: `${leaf.delay}s`,
-          }}
-        >
-          <svg viewBox="0 0 12 18" fill="none" className="w-full h-full">
-            <path
-              d="M6 0C3 2 0 6 0 9C0 13 3 16 6 18C9 16 12 13 12 9C12 6 9 2 6 0Z"
-              fill="#B66A8A"
-              opacity="0.2"
-            />
-            <path
-              d="M6 0C4 3 2 6 2 9C2 12 4 15 6 17"
-              stroke="#B66A8A"
-              strokeWidth="0.3"
-              opacity="0.15"
-            />
-          </svg>
-        </div>
-      ))}
-    </div>
+    <instancedMesh ref={meshRef} args={[geometry, undefined, LEAF_COUNT]} frustumCulled={false}>
+      <shaderMaterial
+        ref={matRef}
+        vertexShader={leafVertexShader}
+        fragmentShader={leafFragmentShader}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+        side={THREE.DoubleSide}
+      />
+    </instancedMesh>
   )
 }

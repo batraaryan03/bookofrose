@@ -2,11 +2,14 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import type { Chapter } from '@/content/book'
-import { LeafEffect } from './LeafEffect'
 import { StarEffect } from './StarEffect'
-import { BirdEffect } from './BirdEffect'
-import { PetalEffect } from './PetalEffect'
+
+const EffectsCanvas = dynamic(() => import('./EffectsCanvas').then(mod => ({ default: mod.EffectsCanvas })), {
+  ssr: false,
+  loading: () => null,
+})
 
 interface ReadingContentProps {
   chapter: Chapter
@@ -17,17 +20,21 @@ interface ReadingContentProps {
 export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
   const lines = chapter.content.split('\n').filter(l => l.trim().length > 0)
 
+  const chapterEffects: string[] = []
+  if (chapter.specialEffect === 'leaves') chapterEffects.push('leaves')
+  if (chapter.specialEffect === 'birds') chapterEffects.push('birds')
+  if (chapter.specialEffect === 'petals') chapterEffects.push('petals')
+
   return (
     <div className="relative min-h-screen bg-[#050505]">
-      {/* Special effects for certain chapters */}
-      {chapter.specialEffect === 'leaves' && <LeafEffect />}
       {chapter.specialEffect === 'stars' && <StarEffect />}
-      {chapter.specialEffect === 'birds' && <BirdEffect />}
-      {chapter.specialEffect === 'petals' && <PetalEffect />}
+      {chapterEffects.length > 0 && (
+        <div className="fixed inset-0 z-0 pointer-events-none opacity-30">
+          <EffectsCanvas effects={chapterEffects as import('./EffectsCanvas').EffectType[]} />
+        </div>
+      )}
 
-      {/* Chapter content - FULLY CENTERED */}
       <article className="relative z-10 w-full max-w-2xl lg:max-w-[720px] mx-auto px-8 md:px-12 py-28 md:py-36">
-        {/* Section label - centered */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -40,7 +47,6 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           <div className="mt-4 w-12 h-[1px] bg-[#B66A8A]/30 mx-auto" />
         </motion.div>
 
-        {/* Title - FULLY CENTERED */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -50,7 +56,6 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           {chapter.title}
         </motion.h1>
 
-        {/* Content lines - CENTERED with larger text */}
         <div className="space-y-6 md:space-y-8">
           {lines.map((line, index) => (
             <motion.p
@@ -84,7 +89,6 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           ))}
         </div>
 
-        {/* Sacred divider */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -96,7 +100,6 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           <div className="w-16 h-[1px] bg-[#B66A8A]/20" />
         </motion.div>
 
-        {/* Support The Rose */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -114,7 +117,6 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           </Link>
         </motion.div>
 
-        {/* Navigation between chapters */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
