@@ -17,7 +17,7 @@ export function AboutPreview() {
           About The Rose
         </span>
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-[#F5F5F5] mb-8 leading-relaxed">
-          The Book of Rose is not a book you read. <br />
+          The Book of Rose is  <br /> not a book you read. <br />
           <span className="text-[#B66A8A]/60">It is a book you feel.</span>
         </h2>
         <p className="text-base md:text-lg text-[#A1A1AA]/60 leading-relaxed max-w-lg mx-auto mb-10">

@@ -41,14 +41,6 @@ export function HeroSection() {
 
       {/* Content - FULLY CENTERED */}
       <div className="relative z-20 flex flex-col items-center justify-center px-8 md:px-12 text-center">
-        {showLine && (
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: '3rem' }}
-            transition={{ duration: 1.5, ease: 'easeInOut' }}
-            className="h-[1px] bg-[#B66A8A]/40 mb-8 md:mb-10"
-          />
-        )}
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
@@ -57,18 +49,8 @@ export function HeroSection() {
           className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-[0.05em] text-[#F5F5F5] drop-shadow-lg"
         >
           <span className="block">THE BOOK</span>
-          <span className="block mt-1 md:mt-2">OF ROSE</span>
+          <span className="block mt-1 md:mt-2 mb-10">OF ROSE</span>
         </motion.h1>
-
-        {showTitle && (
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: '5rem' }}
-            transition={{ duration: 1.5, ease: 'easeInOut' }}
-            className="h-[1px] bg-[#B66A8A]/30 my-8 md:my-10"
-          />
-        )}
-
         <motion.p
           initial={{ opacity: 0 }}
           animate={showSubtitle ? { opacity: 1 } : {}}
@@ -82,34 +64,23 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={showAuthor ? { opacity: 1 } : {}}
           transition={{ duration: 1.2, ease: 'easeOut' }}
-          className="mt-6 md:mt-8 text-xs sm:text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/50"
+          className="mt-6 md:mt-8 text-xs sm:text-sm tracking-[0.2em] uppercase text-[#A1A1AA]/80"
         >
           By Aryan Batra
         </motion.p>
 
-        {/* MASSIVE ENTER THE BOOK BUTTON */}
+        {/* ENTER THE BOOK */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={showCTA ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="mt-12 md:mt-16"
+          className="mt-16 md:mt-20"
         >
           <Link
             href="/beginning"
-            className="group relative inline-flex items-center gap-6 px-12 md:px-16 py-5 md:py-6"
+            className="text-base md:text-lg tracking-[0.3em] uppercase text-[#A1A1AA]/60 hover:text-[#F5F5F5] transition-colors duration-500 font-light"
           >
-            {/* Large circle border */}
-            <span className="absolute inset-0 border-2 border-[#B66A8A]/25 rounded-full transition-all duration-700 group-hover:border-[#B66A8A]/60 group-hover:bg-[#B66A8A]/8 group-hover:scale-105" />
-            {/* Text */}
-            <span className="relative text-base md:text-lg tracking-[0.3em] uppercase text-[#A1A1AA]/80 group-hover:text-[#F5F5F5] transition-colors duration-500 font-light">
-              Enter The Book
-            </span>
-            {/* Arrow */}
-            <span className="relative text-[#B66A8A] group-hover:translate-x-2 transition-transform duration-500">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
+            Enter The Book
           </Link>
         </motion.div>
       </div>

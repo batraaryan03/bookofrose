@@ -23,9 +23,7 @@
   --color-rose-glow: var(--rose-glow);
 }
 
-* {
-  margin: 0;
-  padding: 0;
+*, *::before, *::after {
   box-sizing: border-box;
 }
 

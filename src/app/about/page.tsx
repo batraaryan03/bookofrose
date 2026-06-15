@@ -79,13 +79,9 @@ export default function AboutPage() {
         >
           <Link
             href="/beginning"
-            className="group relative inline-flex items-center gap-4 px-10 py-4"
+            className="text-base tracking-[0.25em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500"
           >
-            <span className="absolute inset-0 border-2 border-[#B66A8A]/20 rounded-full transition-all duration-700 group-hover:border-[#B66A8A]/50 group-hover:bg-[#B66A8A]/5" />
-            <span className="relative text-base tracking-[0.25em] uppercase text-[#A1A1AA]/70 group-hover:text-[#F5F5F5] transition-colors duration-500">
-              Enter The Book
-            </span>
-            <span className="relative text-[#B66A8A] group-hover:translate-x-1 transition-transform duration-500">→</span>
+            Enter The Book
           </Link>
         </motion.div>
       </div>

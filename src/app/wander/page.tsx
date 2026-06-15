@@ -88,17 +88,9 @@ export default function WanderPage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 1 }}
           onClick={wander}
-          className="group relative inline-flex items-center gap-4 px-10 py-4"
+          className="group text-base tracking-[0.3em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-8"
         >
-          <span className="absolute inset-0 border-2 border-[#B66A8A]/20 rounded-full transition-all duration-700 group-hover:border-[#B66A8A]/50 group-hover:bg-[#B66A8A]/5" />
-          <span className="relative text-base tracking-[0.3em] uppercase text-[#A1A1AA]/70 group-hover:text-[#F5F5F5] transition-colors duration-500">
-            Wander Again
-          </span>
-          <span className="relative text-[#B66A8A]">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 1v14M1 8h14" stroke="currentColor" strokeWidth="1" />
-            </svg>
-          </span>
+          Wander Again
         </motion.button>
 
         <div className="my-20 flex items-center justify-center gap-4">

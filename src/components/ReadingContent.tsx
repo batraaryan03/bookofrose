@@ -108,12 +108,9 @@ export function ReadingContent({ chapter, prev, next }: ReadingContentProps) {
           </p>
           <Link
             href="/support"
-            className="group inline-flex items-center gap-3 px-8 py-3.5 border border-[#B66A8A]/20 rounded-full hover:border-[#B66A8A]/50 hover:bg-[#B66A8A]/5 transition-all duration-500"
+            className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/70 hover:text-[#F5F5F5] transition-colors duration-500 mt-4"
           >
-            <span className="text-sm tracking-[0.25em] uppercase text-[#A1A1AA]/70 group-hover:text-[#F5F5F5] transition-colors duration-500">
-              Leave a Flower
-            </span>
-            <span className="text-[#B66A8A] text-base">🕊</span>
+            Leave a Flower
           </Link>
         </motion.div>
 
