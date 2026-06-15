@@ -1,5 +1,10 @@
-import { SupportRose } from "@/components/SupportRose";
+import { Suspense } from 'react'
+import { SupportRose } from '@/components/SupportRose'
 
 export default function SupportPage() {
-  return <SupportRose />;
+  return (
+    <Suspense fallback={null}>
+      <SupportRose />
+    </Suspense>
+  )
 }
